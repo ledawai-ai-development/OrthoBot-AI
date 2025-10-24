@@ -1,0 +1,701 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.chat-demo-section {
+  padding: 80px 20px;
+  background: #629ed9 !important;
+  background-color: #F1F5F9 !important;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Reduce excessive gap when browsers render "Desktop site" on phones
+   (viewport width high but physical height limited) */
+@media (min-width: 900px) and (max-height: 900px) {
+  .chat-demo-section {
+    min-height: auto;         /* avoid large vertical stretch */
+    padding-top: 8px;         /* much tighter top spacing */
+    padding-bottom: 20px;     /* reduced bottom spacing */
+  }
+  .chat-demo-container {
+    margin-top: -80px;        /* pull section up significantly under hero */
+  }
+  .chat-demo-title {
+    margin-bottom: 28px;      /* keep title visible; still tight */
+  }
+}
+
+/* Also tighten spacing a bit for narrow-desktop widths (common in mobile desktop mode) */
+@media (min-width: 900px) and (max-width: 1200px) {
+  .chat-demo-section {
+    padding-top: 16px;        /* keep heading visible */
+  }
+  .chat-demo-title {
+    margin-bottom: 30px;      /* ensure heading shows clearly */
+  }
+}
+
+.chat-demo-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.chat-demo-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  color: #0F172A;
+  margin-bottom: 60px;
+  position: relative;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  word-wrap: break-word;
+  max-width: 100%;
+  z-index: 2; /* keep title above any overlapping elements */
+}
+
+.chat-demo-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #0EA5A4, #0C8D8C);
+  border-radius: 2px;
+}
+
+.chat-interface-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Main Chat Input */
+.main-chat-input {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  padding: 12px 20px;
+  gap: 15px;
+  width: calc(100% - 2rem);
+  max-width: 700px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  min-height: 60px;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.main-chat-input:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.main-chat-input:focus-within {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.search-icon {
+  color: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.main-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #0F172A;
+  padding: 8px 0;
+}
+
+.main-input::placeholder {
+  color: rgba(15, 23, 42, 0.45);
+  font-weight: 300;
+}
+
+.main-input.listening-placeholder::placeholder {
+  color: #FFFFFF;
+  font-style: italic;
+  animation: listening-text-pulse 1.5s infinite;
+}
+
+@keyframes listening-text-pulse {
+  0% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.7;
+  }
+}
+
+.mic-button {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #0EA5A4, #0C8D8C);
+  border: none;
+  border-radius: 50%;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(14, 165, 164, 0.3);
+}
+
+.mic-button:hover {
+  background: linear-gradient(135deg, #0C8D8C, #0EA5A4);
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(14, 165, 164, 0.4);
+}
+
+/* Listening state */
+.mic-button.listening {
+  background: #ef4444;
+  border-color: #ef4444;
+  animation: micPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.send-button {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #0EA5A4, #0C8D8C);
+  border: none;
+  border-radius: 50%;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(14, 165, 164, 0.3);
+}
+
+.send-button:hover {
+  background: linear-gradient(135deg, #0C8D8C, #0EA5A4);
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(14, 165, 164, 0.4);
+}
+
+/* Popular Questions Section */
+.popular-questions-section {
+  width: calc(100% - 2rem);
+  max-width: 700px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.popular-questions-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #0F172A;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.popular-questions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.question-button {
+  background: linear-gradient(135deg, #0EA5A4, #0C8D8C);
+  border: none;
+  border-radius: 25px;
+  padding: 15px 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  line-height: 1.4;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(14, 165, 164, 0.3);
+}
+
+.question-button:hover {
+  background: linear-gradient(135deg, #0C8D8C, #0EA5A4);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 6px 25px rgba(14, 165, 164, 0.4);
+}
+
+/* Large Desktop (1441px and above) */
+@media (min-width: 1441px) {
+  .chat-demo-section {
+    padding: 120px 50px;
+  }
+  
+  .chat-demo-container {
+    max-width: 1200px;
+  }
+  
+  .chat-demo-title {
+    font-size: 3.5rem;
+    margin-bottom: 80px;
+  }
+  
+  .chat-interface-container {
+    max-width: 900px;
+    gap: 50px;
+  }
+  
+  .main-chat-input {
+    padding: 15px 25px;
+    gap: 20px;
+  }
+  
+  .main-input {
+    font-size: 1.2rem;
+  }
+  
+  .mic-button,
+  .send-button {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .mic-button svg,
+  .send-button svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .popular-questions-title {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+  }
+  
+  .popular-questions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  
+  .question-button {
+    padding: 18px 25px;
+    font-size: 1rem;
+    border-radius: 30px;
+  }
+}
+
+/* Desktop (1025px - 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .chat-demo-section {
+    padding: 100px 40px;
+  }
+  
+  .chat-demo-container {
+    max-width: 1000px;
+  }
+  
+  .chat-demo-title {
+    font-size: 3rem;
+    margin-bottom: 60px;
+  }
+  
+  .chat-interface-container {
+    max-width: 700px;
+    gap: 40px;
+  }
+  
+  .main-chat-input {
+    padding: 12px 20px;
+    gap: 18px;
+  }
+  
+  .main-input {
+    font-size: 1.1rem;
+  }
+  
+  .mic-button,
+  .send-button {
+    width: 46px;
+    height: 46px;
+  }
+  
+  .mic-button svg,
+  .send-button svg {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .popular-questions-title {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+  }
+  
+  .popular-questions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+  }
+  
+  .question-button {
+    padding: 15px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .chat-demo-section {
+    padding: 80px 30px;
+  }
+  
+  .chat-demo-title {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+  }
+  
+  .chat-interface-container {
+    max-width: 600px;
+    gap: 35px;
+  }
+  
+  .main-chat-input {
+    padding: 10px 18px;
+  }
+  
+  .main-input {
+    font-size: 1rem;
+  }
+  
+  .popular-questions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  
+  .question-button {
+    padding: 12px 18px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+  .chat-demo-section {
+    padding: 50px 0.5rem;
+    overflow-x: hidden;
+  }
+  
+  .chat-demo-container {
+    padding: 0;
+    width: 100%;
+  }
+  
+  .chat-demo-title {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    padding: 0 1rem;
+  }
+  
+  .chat-interface-container {
+    gap: 30px;
+    padding: 0 0.5rem;
+  }
+  
+  .main-chat-input {
+    padding: 8px 12px;
+    gap: 8px;
+    width: calc(100% - 1rem);
+    max-width: calc(100vw - 2rem);
+  }
+  
+  .popular-questions-section {
+    width: calc(100% - 1rem);
+    padding: 0;
+  }
+  
+  .main-input {
+    font-size: 0.9rem;
+  }
+  
+  .mic-button,
+  .send-button {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+  
+  .mic-button svg,
+  .send-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .popular-questions-title {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+  
+  .popular-questions-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .question-button {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    border-radius: 20px;
+  }
+}
+
+/* Small Mobile (≤480px) */
+@media (max-width: 480px) {
+  .chat-demo-section {
+    padding: 30px 0.5rem; /* Increased padding to prevent title cut-off */
+    overflow-x: hidden;
+    /* Only reduce top padding to minimize gap with doctor image */
+    padding-top: 25px; /* More space for title visibility */
+  }
+  
+  .chat-demo-container {
+    padding: 0;
+    width: 100%;
+    margin-top: -120px; /* Less aggressive pull to keep title visible */
+  }
+  
+  .chat-demo-title {
+    font-size: 1.6rem;
+    margin-bottom: 28px; /* slightly tighter to reduce perceived gap */
+    padding: 0 0.8rem;
+    /* Ensure title is fully visible */
+    margin-top: 10px;
+  }
+  
+  .chat-interface-container {
+    gap: 25px;
+    padding: 0 0.3rem;
+  }
+  
+  .main-chat-input {
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 40px;
+    width: calc(100% - 0.8rem);
+    max-width: calc(100vw - 1.2rem);
+  }
+  
+  .popular-questions-section {
+    width: calc(100% - 0.8rem);
+    padding: 0;
+  }
+  
+  .main-input {
+    font-size: 0.85rem;
+    min-width: 0;
+    flex: 1;
+  }
+  
+  .mic-button,
+  .send-button {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+  
+  .mic-button svg,
+  .send-button svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .popular-questions-title {
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+  
+  .question-button {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    border-radius: 18px;
+  }
+}
+
+/* Extra Small Mobile (≤320px) */
+@media (max-width: 320px) {
+  .chat-demo-section {
+    padding: 20px 0.3rem; /* Increased padding for title visibility */
+    overflow-x: hidden;
+    /* Only reduce top padding to minimize gap with doctor image */
+    padding-top: 18px; /* More space for title */
+  }
+  
+  .chat-demo-container {
+    padding: 0;
+    width: 100%;
+    margin-top: -120px; /* Less aggressive pull to prevent title cut */
+  }
+  
+  .chat-demo-title {
+    font-size: 1.4rem;
+    margin-bottom: 24px; /* reduce space under heading */
+    padding: 0 0.5rem;
+    /* Ensure title is fully visible */
+    margin-top: 8px;
+  }
+  
+  .chat-interface-container {
+    gap: 20px;
+    padding: 0 0.2rem;
+  }
+  
+  .main-chat-input {
+    padding: 6px 8px;
+    gap: 4px;
+    border-radius: 35px;
+    width: calc(100% - 0.6rem);
+    max-width: calc(100vw - 1rem);
+  }
+  
+  .popular-questions-section {
+    width: calc(100% - 0.6rem);
+    padding: 0;
+  }
+  
+  .main-input {
+    font-size: 0.8rem;
+    min-width: 0;
+    flex: 1;
+  }
+  
+  .mic-button,
+  .send-button {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+  
+  .mic-button svg,
+  .send-button svg {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .popular-questions-title {
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+  
+  .question-button {
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    border-radius: 16px;
+  }
+}
+
+/* Realme and very small mobile devices (≤360px) */
+@media (max-width: 360px) {
+  .chat-demo-section {
+    padding: 18px 0.2rem; /* Increased padding for title visibility */
+    /* Only reduce top padding to minimize gap with doctor image */
+    padding-top: 15px; /* More space for title */
+  }
+  
+  .chat-demo-container {
+    margin-top: -120px; /* Less aggressive pull to keep title visible */
+  }
+  
+  .chat-demo-title {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    padding: 0 0.3rem;
+    /* Ensure title is fully visible */
+    margin-top: 8px;
+  }
+  
+  .chat-interface-container {
+    gap: 15px;
+    padding: 0 0.1rem;
+  }
+  
+  .main-chat-input {
+    padding: 5px 6px;
+    gap: 3px;
+    border-radius: 30px;
+    width: calc(100% - 0.4rem);
+    max-width: calc(100vw - 0.8rem);
+  }
+  
+  .popular-questions-section {
+    width: calc(100% - 0.4rem);
+    padding: 0;
+  }
+  
+  .popular-questions-title {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+  }
+  
+  .question-button {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+    border-radius: 14px;
+  }
+}
+
+/* Accessibility and reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .main-chat-input,
+  .question-button,
+  .mic-button,
+  .send-button {
+    transition: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .main-chat-input {
+    border-color: #FFFFFF;
+  }
+}
